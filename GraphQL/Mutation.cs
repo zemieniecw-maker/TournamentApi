@@ -11,7 +11,7 @@ public sealed record AuthPayload(string Token);
 
 public sealed class Mutation
 {
-    // --- Auth ---
+    
     public async Task<User> Register(
         string firstName,
         string lastName,
@@ -59,7 +59,7 @@ public sealed class Mutation
         return new AuthPayload(token);
     }
 
-    // --- Tournament ---
+    
     public async Task<Tournament> CreateTournament(
         string name,
         DateTime startDate,
@@ -78,7 +78,7 @@ public sealed class Mutation
         return t;
     }
 
-    // Tournament.addParticipant(user)
+    
     public async Task<Tournament> AddParticipant(
         int tournamentId,
         int userId,
@@ -115,7 +115,7 @@ public sealed class Mutation
             .FirstAsync(t => t.Id == tournamentId, ct);
     }
 
-    // Tournament.start()
+    
     public async Task<Tournament> StartTournament(
         int tournamentId,
         AppDbContext db,
@@ -134,7 +134,7 @@ public sealed class Mutation
         return tournament;
     }
 
-    // Tournament.finish()
+    
     public async Task<Tournament> FinishTournament(
         int tournamentId,
         AppDbContext db,
@@ -149,8 +149,6 @@ public sealed class Mutation
         return tournament;
     }
 
-    // --- Bracket ---
-    // Bracket.generateBracket(participants)
     public async Task<Bracket> GenerateBracket(
         int tournamentId,
         AppDbContext db,
@@ -172,7 +170,7 @@ public sealed class Mutation
         if (participants.Count < 2)
             throw new GraphQLException("At least 2 participants required.");
 
-        // Losowa kolejność
+        
         participants = participants.OrderBy(_ => Guid.NewGuid()).ToList();
 
         var bracket = new Bracket
@@ -181,7 +179,7 @@ public sealed class Mutation
             Matches = new List<Match>()
         };
 
-        // Round 1: parujemy kolejnych po 2
+       
         int round = 1;
         for (int i = 0; i < participants.Count; i += 2)
         {
@@ -209,7 +207,7 @@ public sealed class Mutation
             .FirstAsync(b => b.TournamentId == tournamentId, ct);
     }
 
-    // Bracket.getMatchesForRound(round)
+    
     public async Task<List<Match>> GetMatchesForRound(
         int tournamentId,
         int round,
@@ -229,8 +227,7 @@ public sealed class Mutation
             .ToList();
     }
 
-    // --- Match ---
-    // Match.play(winner)
+    
     public async Task<Match> PlayMatch(
         int matchId,
         int winnerUserId,
